@@ -3,12 +3,20 @@ import React from "react";
 import {
   View,
   Text,
+  Pressable,
+  ScrollView,
   StyleSheet,
 } from "react-native";
 
-export default function MainScreen() {
+interface AboutScreenProps {
+  onBack: () => void;
+}
+
+export default function AboutScreen({
+  onBack,
+}: AboutScreenProps) {
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.card}>
         <Text style={styles.title}>About</Text>
 
@@ -32,14 +40,23 @@ export default function MainScreen() {
           overtime pay, total pay, and tax based
           on the user's input.
         </Text>
+
+        <Pressable
+          style={styles.button}
+          onPress={onBack}
+        >
+          <Text style={styles.buttonText}>
+            Back to Main
+          </Text>
+        </Pressable>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: "#F3F4F6",
     padding: 24,
     justifyContent: "center",
@@ -74,5 +91,17 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginTop: 24,
     textAlign: "center",
+  },
+  button: {
+    backgroundColor: "#2563EB",
+    padding: 16,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 24,
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
